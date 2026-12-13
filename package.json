@@ -10,6 +10,9 @@
   "license": "MIT",
   "repository": "https://github.com/marcoroth/turbo_power",
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "start": "cd playground && yarn start",
     "prebuild": "yarn clean",
