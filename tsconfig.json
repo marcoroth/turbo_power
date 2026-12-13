@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "lib": ["dom", "es2019", "scripthost"],
-    "module": "es2015",
-    "moduleResolution": "node",
+    "lib": ["dom", "es2019"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "noUnusedLocals": true,
     "rootDir": "src",
     "strict": true,
@@ -10,7 +10,6 @@
     "target": "es2017",
     "removeComments": true,
     "outDir": "dist",
-    "baseUrl": ".",
     "noEmit": false,
     "declaration": false,
     "esModuleInterop": true,
