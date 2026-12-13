@@ -1,5 +1,5 @@
+import { describe, it, beforeEach, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("remove_storage_item")
@@ -15,7 +15,7 @@ describe("remove_storage_item", () => {
     sessionStorage.clear()
   })
 
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -45,7 +45,7 @@ describe("remove_storage_item", () => {
     })
   })
 
-  context("localStorage", () => {
+  describe("localStorage", () => {
     it("should remove local storage item with no type", async () => {
       localStorage.setItem("key1", "value1")
       sessionStorage.setItem("key1", "value1")
@@ -73,7 +73,7 @@ describe("remove_storage_item", () => {
     })
   })
 
-  context("sessionStorage", () => {
+  describe("sessionStorage", () => {
     it('should remove session storage item with "type=session"', async () => {
       sessionStorage.setItem("key3", "value3")
       localStorage.setItem("key3", "value3")

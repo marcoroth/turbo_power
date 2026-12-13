@@ -1,5 +1,5 @@
+import { describe, it, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("invoke")

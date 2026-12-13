@@ -1,5 +1,5 @@
+import { describe, it, beforeEach, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("redirect_to")
@@ -16,7 +16,7 @@ describe("redirect_to", () => {
     window.TurboPowerLocation = undefined
   })
 
-  context("turbo attribute", () => {
+  describe("turbo attribute", () => {
     it("uses Turbo by default", async () => {
       sinon.replace(window, "Turbo", { visit: sinon.fake() })
 
@@ -54,7 +54,7 @@ describe("redirect_to", () => {
     })
   })
 
-  context("turbo_action attribute", () => {
+  describe("turbo_action attribute", () => {
     it("uses advance by default", async () => {
       sinon.replace(window, "Turbo", { visit: sinon.fake() })
 
@@ -96,7 +96,7 @@ describe("redirect_to", () => {
     })
   })
 
-  context("url attribute", () => {
+  describe("url attribute", () => {
     it("uses / as fallback", async () => {
       sinon.replace(window, "Turbo", { visit: sinon.fake() })
 
@@ -146,7 +146,7 @@ describe("redirect_to", () => {
     })
   })
 
-  context("turbo_frame attribute", () => {
+  describe("turbo_frame attribute", () => {
     it("renders the frame attribute", async () => {
       sinon.replace(window, "Turbo", { visit: sinon.fake() })
 

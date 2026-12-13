@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("replace_css_class")
 
 describe("replace_css_class", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -67,7 +67,7 @@ describe("replace_css_class", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should replace the css class", async () => {
       const element = await fixture('<div id="element" class="background-blue"></div>')
 
@@ -81,7 +81,7 @@ describe("replace_css_class", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should replace the css class", async () => {
       await fixture(`
         <div id="one" class="background-blue"></div>

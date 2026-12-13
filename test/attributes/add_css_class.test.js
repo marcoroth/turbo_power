@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("add_css_class")
 
 describe("add_css_class", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -43,7 +43,7 @@ describe("add_css_class", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should add one css class", async () => {
       await fixture('<div id="element"></div>')
 
@@ -89,7 +89,7 @@ describe("add_css_class", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should add one css class", async () => {
       await fixture(html`
         <div id="one"></div>

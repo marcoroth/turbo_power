@@ -1,5 +1,5 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("notification")
@@ -9,7 +9,7 @@ describe("notification", () => {
     sinon.restore()
   })
 
-  context("Notification is not supported", () => {
+  describe("Notification is not supported", () => {
     it("alerts with a message", async () => {
       const stub = sinon.stub(window, "Notification").value(undefined)
       const mock = sinon
@@ -24,7 +24,7 @@ describe("notification", () => {
     })
   })
 
-  context("requestPermission is required", () => {
+  describe("requestPermission is required", () => {
     it("permission is granted", async () => {
       const stub = sinon.stub(window, "Notification")
       sinon.stub(Notification, "permission").value("default")
@@ -46,7 +46,7 @@ describe("notification", () => {
     })
   })
 
-  context("permission was denied", () => {
+  describe("permission was denied", () => {
     it("creates no notification", async () => {
       const stub = sinon.stub(window, "Notification")
       sinon.stub(Notification, "permission").value("denied")
@@ -57,7 +57,7 @@ describe("notification", () => {
     })
   })
 
-  context("permission was granted", () => {
+  describe("permission was granted", () => {
     it("creates the notification with title only", async () => {
       const stub = sinon.stub(window, "Notification")
       sinon.stub(Notification, "permission").value("granted")

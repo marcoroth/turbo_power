@@ -20,11 +20,6 @@
     {
       "files": [ "test/**/*.test.js" ],
       "globals": {
-        "describe": true,
-        "context": true,
-        "it": true,
-        "beforeEach": true,
-        "afterEach": true,
         "Turbo": true,
         "TurboPowerLocation": true
       }

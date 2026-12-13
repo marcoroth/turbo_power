@@ -1,5 +1,5 @@
-import { assert } from "@open-wc/testing"
-import TurboPower from "../../"
+import { describe, it, assert } from "vitest"
+import TurboPower from "../../src"
 
 describe("registerHistoryActions", () => {
   it("registers all history actions", () => {

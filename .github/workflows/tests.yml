@@ -32,6 +32,9 @@ jobs:
       - name: Build
         run: yarn build
 
+      - name: Install Playwright Browsers
+        run: yarn playwright install --with-deps chromium firefox
+
       - name: Run JavaScript Tests
         run: yarn test
 
