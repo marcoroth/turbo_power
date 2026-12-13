@@ -1,55 +1,56 @@
-import { describe, it, afterEach, assert } from "vitest"
-import sinon from "sinon"
+import { vi, describe, it, assert } from "vitest"
 import { html, fixture, oneEvent, executeStream, registerAction } from "../test_helpers"
 
 registerAction("dispatch_event")
 
 describe("dispatch_event", () => {
   describe("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
     it("should do nothing and print warning if attribute is empty", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
 
       await fixture('<div id="element"></div>')
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="dispatch_event" name="" target="element"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, '[TurboPower] no "name" provided for Turbo Streams operation "dispatch_event"')
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(
+        fake.mock.calls[0][0],
+        '[TurboPower] no "name" provided for Turbo Streams operation "dispatch_event"',
+      )
     })
 
     it('should do nothing and print warning if "attribute" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
 
       await fixture('<div id="element"></div>')
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="dispatch_event" target="element"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, '[TurboPower] no "name" provided for Turbo Streams operation "dispatch_event"')
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(
+        fake.mock.calls[0][0],
+        '[TurboPower] no "name" provided for Turbo Streams operation "dispatch_event"',
+      )
     })
 
     it("should error out when detail is not valid json", async () => {
-      const fake = sinon.replace(console, "error", sinon.fake())
+      const fake = vi.spyOn(console, "error").mockImplementation(() => {})
 
       await fixture('<div id="element"></div>')
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream(
         '<turbo-stream action="dispatch_event" name="my:event" target="element"><template>{ this is not valid }</template></turbo-stream>',
       )
 
-      assert.equal(fake.callCount, 1)
+      assert.equal(fake.mock.calls.length, 1)
       assert.equal(
-        fake.firstArg,
+        fake.mock.calls[0][0],
         `[TurboPower] error proccessing provided "detail" in "<template>" ("{ this is not valid }") for Turbo Streams operation "dispatch_event".`,
       )
     })

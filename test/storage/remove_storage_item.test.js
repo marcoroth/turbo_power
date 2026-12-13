@@ -1,5 +1,4 @@
-import { describe, it, beforeEach, afterEach, assert } from "vitest"
-import sinon from "sinon"
+import { vi, describe, it, beforeEach, afterEach, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("remove_storage_item")
@@ -16,32 +15,28 @@ describe("remove_storage_item", () => {
   })
 
   describe("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
     it("should do nothing and print warning if attribute is empty", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "key" provided for Turbo Streams operation "remove_storage_item"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="remove_storage_item" key=""></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
 
     it('should do nothing and print warning if "attribute" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "key" provided for Turbo Streams operation "remove_storage_item"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="remove_storage_item"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
   })
 
