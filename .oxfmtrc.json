@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": false,
+  "printWidth": 120,
+  "semi": false,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "*",
+    "!*/",
+    "!*.ts",
+    "!*.js",
+    "dist/",
+    "node_modules/"
+  ]
+}
