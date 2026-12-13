@@ -35,7 +35,7 @@ export function notification(this: StreamElement) {
   } else if (Notification.permission === "granted") {
     createNotification(this)
   } else if (Notification.permission !== "denied") {
-    Notification.requestPermission().then((permission) => {
+    void Notification.requestPermission().then((permission) => {
       if (permission === "granted") {
         createNotification(this)
       }

@@ -30,6 +30,7 @@
     "concurrently": "^9.0.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
     "playwright": "^1.65.2",
     "rimraf": "^6.1.0",
     "rolldown": "1.5.0",

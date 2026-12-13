@@ -6,6 +6,10 @@
   "categories": {
     "correctness": "error"
   },
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
   "env": {
     "browser": true
   },
@@ -20,7 +24,10 @@
         "caughtErrors": "none"
       }
     ],
-    "typescript/no-explicit-any": "off"
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-base-to-string": "error"
   },
   "overrides": [
     {
