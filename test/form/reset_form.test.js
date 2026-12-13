@@ -1,10 +1,10 @@
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { describe, it, assert } from "vitest"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("reset_form")
 
 describe("reset_form", () => {
-  context("target", () => {
+  describe("target", () => {
     it("should reset form", async () => {
       await fixture(html`
         <form id="form">
@@ -32,7 +32,7 @@ describe("reset_form", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should reset forms", async () => {
       await fixture(html`
         <form class="form" id="form1">

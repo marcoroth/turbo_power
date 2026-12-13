@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { html, fixture, assert, oneEvent } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { html, fixture, oneEvent, executeStream, registerAction } from "../test_helpers"
 
 registerAction("dispatch_event")
 
 describe("dispatch_event", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -55,7 +55,7 @@ describe("dispatch_event", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should dispatch event", async () => {
       const element = await fixture('<div id="element"></div>')
 
@@ -140,7 +140,7 @@ describe("dispatch_event", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should dispatch event", async () => {
       await fixture(html`
         <div id="element1"></div>

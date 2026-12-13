@@ -1,14 +1,15 @@
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { describe, it, beforeEach, afterEach, assert } from "vitest"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_title")
 
 describe("set_title", () => {
-  afterEach(() => {
-    document.querySelector("title")?.remove()
-  })
+  const removeTitles = () => document.querySelectorAll("title").forEach((title) => title.remove())
 
-  context("with title element present", () => {
+  beforeEach(removeTitles)
+  afterEach(removeTitles)
+
+  describe("with title element present", () => {
     it("should set title", async () => {
       await fixture(html`
         <html>
@@ -58,7 +59,7 @@ describe("set_title", () => {
     })
   })
 
-  context("with no title element", () => {
+  describe("with no title element", () => {
     it("should set title", async () => {
       await fixture(html`
         <html>

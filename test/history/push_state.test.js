@@ -1,5 +1,5 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("push_state")
@@ -9,7 +9,7 @@ describe("push_state", () => {
     sinon.restore()
   })
 
-  context("all attributes", () => {
+  describe("all attributes", () => {
     it("should push item to history object", async () => {
       const fake = sinon.replace(window.history, "pushState", sinon.fake())
 
@@ -22,7 +22,7 @@ describe("push_state", () => {
     })
   })
 
-  context("title attribute", () => {
+  describe("title attribute", () => {
     it('should push item to history object with missing "title" attribute', async () => {
       const fake = sinon.replace(window.history, "pushState", sinon.fake())
 
@@ -46,7 +46,7 @@ describe("push_state", () => {
     })
   })
 
-  context("state attribute", () => {
+  describe("state attribute", () => {
     it('should push item to history object with missing "state" attribute', async () => {
       const fake = sinon.replace(window.history, "pushState", sinon.fake())
 
@@ -70,7 +70,7 @@ describe("push_state", () => {
     })
   })
 
-  context("url attribute", () => {
+  describe("url attribute", () => {
     it('should push item to history object with missing "url" attribute', async () => {
       const fake = sinon.replace(window.history, "pushState", sinon.fake())
 
@@ -90,7 +90,7 @@ describe("push_state", () => {
     })
   })
 
-  context("no attributes", () => {
+  describe("no attributes", () => {
     it("should push item to history object with no attributes", async () => {
       const fake = sinon.replace(window.history, "pushState", sinon.fake())
 

@@ -1,5 +1,5 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert } from "@open-wc/testing"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("console_log")
@@ -9,7 +9,7 @@ describe("console_log", () => {
     sinon.restore()
   })
 
-  context("no `log` level", () => {
+  describe("no `log` level", () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "log", sinon.fake())
 
@@ -19,7 +19,7 @@ describe("console_log", () => {
     })
   })
 
-  context('with level="log"', () => {
+  describe('with level="log"', () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "log", sinon.fake())
 
@@ -29,7 +29,7 @@ describe("console_log", () => {
     })
   })
 
-  context('with level="warn"', () => {
+  describe('with level="warn"', () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "warn", sinon.fake())
 
@@ -39,7 +39,7 @@ describe("console_log", () => {
     })
   })
 
-  context('with level="info"', () => {
+  describe('with level="info"', () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "info", sinon.fake())
 
@@ -49,7 +49,7 @@ describe("console_log", () => {
     })
   })
 
-  context('with level="debug"', () => {
+  describe('with level="debug"', () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "debug", sinon.fake())
 
@@ -59,7 +59,7 @@ describe("console_log", () => {
     })
   })
 
-  context('with level="error"', () => {
+  describe('with level="error"', () => {
     it("should log message", async () => {
       const fake = sinon.replace(console, "error", sinon.fake())
 

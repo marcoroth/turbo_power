@@ -1,9 +1,9 @@
-import { assert } from "@open-wc/testing"
-import { Utils } from "../../"
+import { describe, it, assert } from "vitest"
+import { Utils } from "../../src"
 const { typecast } = Utils
 
 describe("utils.typecast", () => {
-  context("Number", () => {
+  describe("Number", () => {
     it("casts integer value", () => {
       assert.equal(typecast("123"), 123)
     })
@@ -13,13 +13,13 @@ describe("utils.typecast", () => {
     })
   })
 
-  context("String", () => {
+  describe("String", () => {
     it("casts string", () => {
       assert.equal(typecast('"Hello World"'), "Hello World")
     })
   })
 
-  context("Boolean", () => {
+  describe("Boolean", () => {
     it("casts true", () => {
       assert.equal(typecast("true"), true)
     })
@@ -29,7 +29,7 @@ describe("utils.typecast", () => {
     })
   })
 
-  context("Object", () => {
+  describe("Object", () => {
     it("casts", () => {
       assert.deepEqual(typecast('{ "name": "John Doe", "age": 42, "alive": true }'), {
         name: "John Doe",
@@ -39,13 +39,13 @@ describe("utils.typecast", () => {
     })
   })
 
-  context("Array", () => {
+  describe("Array", () => {
     it("casts", () => {
       assert.deepEqual(typecast("[1, 2, 3, 4]"), [1, 2, 3, 4])
     })
   })
 
-  context("catch", () => {
+  describe("catch", () => {
     it("defaults to string value on error", () => {
       assert.equal(typecast("Hello World"), "Hello World")
       assert.equal(typecast("{ abc: 123 }"), "{ abc: 123 }")

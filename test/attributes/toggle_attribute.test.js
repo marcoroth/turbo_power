@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("toggle_attribute")
 
 describe("toggle_attribute", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -39,7 +39,7 @@ describe("toggle_attribute", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("adds the attribute if not present", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       assert.isFalse(element.hasAttribute("my-attribute"))
@@ -95,7 +95,7 @@ describe("toggle_attribute", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("adds the attribute if not present", async () => {
       const container = await fixture(html`
         <div>

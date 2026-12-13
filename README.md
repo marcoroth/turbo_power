@@ -174,10 +174,9 @@ TurboPower is heavily inspired by [CableReady](https://github.com/stimulusreflex
 
 ## Development
 
-To run the test runner:
+To run the tests:
 
-```plain
-yarn build
+```bash
 yarn test
 ```
 

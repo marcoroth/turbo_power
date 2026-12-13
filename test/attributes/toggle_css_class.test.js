@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("toggle_css_class")
 
 describe("toggle_css_class", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -42,7 +42,7 @@ describe("toggle_css_class", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should toggle one css class", async () => {
       await fixture('<div id="element"></div>')
       assert.equal(document.querySelector("#element").getAttribute("class"), null)

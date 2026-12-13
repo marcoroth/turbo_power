@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("remove_attribute")
 
 describe("remove_attribute", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -39,7 +39,7 @@ describe("remove_attribute", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should remove attribute", async () => {
       await fixture(html`<div id="element" my-attribute="previous-value"></div>`)
 
@@ -53,7 +53,7 @@ describe("remove_attribute", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should remove attribute", async () => {
       await fixture(html`
         <div id="element1" my-attribute="previous-value"></div>

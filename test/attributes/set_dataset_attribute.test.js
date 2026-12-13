@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_dataset_attribute")
 
 describe("set_dataset_attribute", () => {
-  context("warnings", () => {
+  describe("warnings", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -39,7 +39,7 @@ describe("set_dataset_attribute", () => {
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should set data attribute with value", async () => {
       await fixture('<div id="element"></div>')
 
@@ -113,7 +113,7 @@ describe("set_dataset_attribute", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should set data attribute with value", async () => {
       await fixture(html`
         <div id="element1"></div>

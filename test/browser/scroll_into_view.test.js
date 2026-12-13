@@ -1,6 +1,6 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { assert, fixture, html } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { fixture, html, executeStream, registerAction } from "../test_helpers"
 
 registerAction("scroll_into_view")
 
@@ -9,7 +9,7 @@ describe("scroll_into_view", () => {
     sinon.restore()
   })
 
-  context("no options", () => {
+  describe("no options", () => {
     it("calls scrollIntoView() on element", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -23,7 +23,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with align-to-top option", () => {
+  describe("with align-to-top option", () => {
     it("calls with true", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -53,7 +53,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with block option", () => {
+  describe("with block option", () => {
     it("calls scrollIntoView() on element", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -67,7 +67,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with inline option", () => {
+  describe("with inline option", () => {
     it("calls scrollIntoView() on element", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -81,7 +81,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with behavior option", () => {
+  describe("with behavior option", () => {
     it("calls scrollIntoView() on element", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -95,7 +95,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with block, inline and behavior option", () => {
+  describe("with block, inline and behavior option", () => {
     it("calls scrollIntoView() on element", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())
@@ -111,7 +111,7 @@ describe("scroll_into_view", () => {
     })
   })
 
-  context("with align-to-top, block, inline and behavior option", () => {
+  describe("with align-to-top, block, inline and behavior option", () => {
     it("uses align-to-top and ignroes remaining options", async () => {
       const element = await fixture(html`<div id="element"></div>`)
       const fake = sinon.replace(element, "scrollIntoView", sinon.fake())

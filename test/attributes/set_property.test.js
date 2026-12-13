@@ -1,11 +1,11 @@
+import { describe, it, afterEach, assert } from "vitest"
 import sinon from "sinon"
-import { fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_property")
 
 describe("set_property", () => {
-  context("errors", () => {
+  describe("errors", () => {
     afterEach(() => {
       sinon.restore()
     })
@@ -39,7 +39,7 @@ describe("set_property", () => {
     })
   })
 
-  context("application", () => {
+  describe("application", () => {
     it("should check a checkbox and then uncheck it", async () => {
       await fixture('<input id="element" type="checkbox" />')
 
