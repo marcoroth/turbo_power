@@ -180,6 +180,20 @@ To run the tests:
 yarn test
 ```
 
+## Preview builds
+
+Every commit on `main` and every pull request opened by a maintainer is published as a preview package to [pkg.pr.new](https://pkg.pr.new/~/marcoroth/turbo_power), and a bot comments the install command on the pull request. For a pull request from a fork, a maintainer needs to add the `release-preview` label to opt it in.
+
+To try an unreleased build, install it from a commit SHA or pull request number:
+
+```bash
+npm install https://pkg.pr.new/turbo_power@{commit}
+```
+
+```bash
+yarn add https://pkg.pr.new/turbo_power@{commit}
+```
+
 ## Acknowledgments
 
 `turbo_power` is [MIT-licensed](LICENSE) open-source software from [Marco Roth](https://github.com/marcoroth).
