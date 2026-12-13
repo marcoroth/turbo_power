@@ -1,22 +1,17 @@
-import { describe, it, afterEach, assert } from "vitest"
-import sinon from "sinon"
+import { vi, describe, it, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("history_forward")
 
 describe("history_forward", () => {
-  afterEach(() => {
-    sinon.restore()
-  })
-
   it("should go forward in history", async () => {
-    const fake = sinon.replace(window.history, "forward", sinon.fake())
+    const fake = vi.spyOn(window.history, "forward").mockImplementation(() => {})
 
-    assert.equal(fake.callCount, 0)
+    assert.equal(fake.mock.calls.length, 0)
 
     await executeStream(`<turbo-stream action="history_forward"></turbo-stream>`)
 
-    assert.equal(fake.callCount, 1)
-    assert.equal(fake.firstArg, undefined)
+    assert.equal(fake.mock.calls.length, 1)
+    assert.equal(fake.mock.calls[0][0], undefined)
   })
 })
