@@ -1,66 +1,61 @@
-import sinon from "sinon"
-import { assert } from "@open-wc/testing"
+import { vi, describe, it, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("notification")
 
-describe("notification", () => {
-  afterEach(() => {
-    sinon.restore()
-  })
+function stubNotification(permission, requestPermission) {
+  const Notification = vi.fn()
+  Notification.permission = permission
+  Notification.requestPermission = vi.fn().mockResolvedValue(requestPermission)
+  vi.stubGlobal("Notification", Notification)
 
-  context("Notification is not supported", () => {
+  return Notification
+}
+
+describe("notification", () => {
+  describe("Notification is not supported", () => {
     it("alerts with a message", async () => {
-      const stub = sinon.stub(window, "Notification").value(undefined)
-      const mock = sinon
-        .mock(window)
-        .expects("alert")
-        .once()
-        .withArgs("This browser does not support desktop notification")
+      vi.stubGlobal("Notification", undefined)
+      const alert = vi.spyOn(window, "alert").mockImplementation(() => {})
 
       await executeStream(`<turbo-stream action="notification"></turbo-stream>`)
-      assert.equal(stub.callCount, 0)
-      mock.verify()
+
+      assert.equal(alert.mock.calls.length, 1)
+      assert.deepEqual(alert.mock.calls[0], ["This browser does not support desktop notification"])
     })
   })
 
-  context("requestPermission is required", () => {
+  describe("requestPermission is required", () => {
     it("permission is granted", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("default")
-      sinon.stub(Notification, "requestPermission").resolves("granted")
+      const stub = stubNotification("default", "granted")
 
       await executeStream(`<turbo-stream action="notification"></turbo-stream>`)
 
-      assert.equal(stub.callCount, 1)
+      assert.equal(stub.mock.calls.length, 1)
     })
 
     it("permission is denied", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("default")
-      sinon.stub(Notification, "requestPermission").resolves("denied")
+      const stub = stubNotification("default", "denied")
 
       await executeStream(`<turbo-stream action="notification" ></turbo-stream>`)
 
-      assert.equal(stub.callCount, 0)
+      assert.equal(stub.mock.calls.length, 0)
     })
   })
 
-  context("permission was denied", () => {
+  describe("permission was denied", () => {
     it("creates no notification", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("denied")
+      const stub = stubNotification("denied")
 
       await executeStream(`<turbo-stream action="notification" ></turbo-stream>`)
 
-      assert.equal(stub.callCount, 0)
+      assert.equal(stub.mock.calls.length, 0)
     })
   })
 
-  context("permission was granted", () => {
+  describe("permission was granted", () => {
     it("creates the notification with title only", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("granted")
+      const stub = stubNotification("granted")
 
       await executeStream(
         `<turbo-stream
@@ -69,14 +64,13 @@ describe("notification", () => {
           ></turbo-stream>`,
       )
 
-      assert.equal(stub.callCount, 1)
-      assert.equal(stub.firstCall.firstArg, "May I have your attention...")
-      assert.equal(stub.firstCall.secondArg, null)
+      assert.equal(stub.mock.calls.length, 1)
+      assert.equal(stub.mock.calls[0][0], "May I have your attention...")
+      assert.deepEqual(stub.mock.calls[0][1], {})
     })
 
     it("creates the notification with title and options", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("granted")
+      const stub = stubNotification("granted")
 
       await executeStream(
         `<turbo-stream
@@ -98,9 +92,9 @@ describe("notification", () => {
           ></turbo-stream>`,
       )
 
-      assert.equal(stub.callCount, 1)
-      assert.equal(stub.firstCall.firstArg, "May I have your attention...")
-      assert.deepEqual(stub.firstCall.args[1], {
+      assert.equal(stub.mock.calls.length, 1)
+      assert.equal(stub.mock.calls[0][0], "May I have your attention...")
+      assert.deepEqual(stub.mock.calls[0][1], {
         dir: "ltr",
         lang: "EN",
         badge: "https://example.com/badge.png",
@@ -118,8 +112,7 @@ describe("notification", () => {
     })
 
     it("creates the notification with title and escaped options", async () => {
-      const stub = sinon.stub(window, "Notification")
-      sinon.stub(Notification, "permission").value("granted")
+      const stub = stubNotification("granted")
 
       await executeStream(
         `<turbo-stream
@@ -140,9 +133,9 @@ describe("notification", () => {
         ></turbo-stream>`,
       )
 
-      assert.equal(stub.callCount, 1)
-      assert.equal(stub.firstCall.firstArg, "May I have your attention...")
-      assert.deepEqual(stub.firstCall.args[1], {
+      assert.equal(stub.mock.calls.length, 1)
+      assert.equal(stub.mock.calls[0][0], "May I have your attention...")
+      assert.deepEqual(stub.mock.calls[0][1], {
         dir: "ltr",
         lang: "EN",
         badge: "https://example.com/badge.png",

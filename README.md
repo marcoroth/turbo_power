@@ -43,6 +43,13 @@ import * as Turbo from '@hotwired/turbo'
 +TurboPower.initialize(Turbo.StreamActions)
 ```
 
+> [!NOTE]
+> **TypeScript users:** `turbo_power`'s type declarations re-export types from `@hotwired/turbo`, which since Turbo 8 ships its types via the community-maintained [`@types/hotwired__turbo`](https://www.npmjs.com/package/@types/hotwired__turbo) package. It isn't a runtime dependency of `turbo_power`, so if you consume the types you'll want to install it yourself:
+>
+> ```bash
+> yarn add --dev @types/hotwired__turbo
+> ```
+
 ## Getting Started with Rails
 
 Checkout the instructions in the [`turbo_power-rails`](https://github.com/marcoroth/turbo_power-rails) repo.
@@ -169,11 +176,24 @@ TurboPower is heavily inspired by [CableReady](https://github.com/stimulusreflex
 
 ## Development
 
-To run the test runner:
+To run the tests:
 
-```plain
-yarn build
+```bash
 yarn test
+```
+
+## Preview builds
+
+Every commit on `main` and every pull request opened by a maintainer is published as a preview package to [pkg.pr.new](https://pkg.pr.new/~/marcoroth/turbo_power), and a bot comments the install command on the pull request. For a pull request from a fork, a maintainer needs to add the `release-preview` label to opt it in.
+
+To try an unreleased build, install it from a commit SHA or pull request number:
+
+```bash
+npm install https://pkg.pr.new/turbo_power@{commit}
+```
+
+```bash
+yarn add https://pkg.pr.new/turbo_power@{commit}
 ```
 
 ## Acknowledgments

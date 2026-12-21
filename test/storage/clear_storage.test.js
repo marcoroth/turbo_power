@@ -1,4 +1,4 @@
-import { assert } from "@open-wc/testing"
+import { describe, it, beforeEach, afterEach, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("clear_storage")
@@ -14,7 +14,7 @@ describe("clear_storage", () => {
     sessionStorage.clear()
   })
 
-  context("localStorage", () => {
+  describe("localStorage", () => {
     it("should clear localStorage with not defined type", async () => {
       localStorage.setItem("key10", "value1")
       localStorage.setItem("key20", "value2")
@@ -64,7 +64,7 @@ describe("clear_storage", () => {
     })
   })
 
-  context("sessionStorage", () => {
+  describe("sessionStorage", () => {
     it('should clear sessionStorage with "type=session"', async () => {
       sessionStorage.setItem("key13", "value1")
       sessionStorage.setItem("key23", "value2")
