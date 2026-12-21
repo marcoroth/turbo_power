@@ -1,4 +1,4 @@
-import { assert } from "@open-wc/testing"
+import { describe, it, afterEach, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("prevent_unload")
@@ -16,7 +16,7 @@ describe("before_unload", () => {
     await executeStream('<turbo-stream action="allow_unload"></turbo-stream>')
   })
 
-  context("prevent_unload", () => {
+  describe("prevent_unload", () => {
     it("arms the beforeunload guard", async () => {
       await executeStream('<turbo-stream action="prevent_unload"></turbo-stream>')
 
@@ -26,7 +26,7 @@ describe("before_unload", () => {
     })
   })
 
-  context("allow_unload", () => {
+  describe("allow_unload", () => {
     it("disarms the beforeunload guard", async () => {
       await executeStream('<turbo-stream action="prevent_unload"></turbo-stream>')
       await executeStream('<turbo-stream action="allow_unload"></turbo-stream>')
