@@ -1,18 +1,13 @@
-import sinon from "sinon"
-import { assert } from "@open-wc/testing"
+import { vi, describe, it, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_cookie_item")
 
 function documentCookieFake() {
-  return sinon.replaceSetter(document, "cookie", sinon.fake())
+  return vi.spyOn(document, "cookie", "set").mockImplementation(() => {})
 }
 
 describe("set_cookie_item", () => {
-  afterEach(() => {
-    sinon.restore()
-  })
-
   it("should set the key value pair", async () => {
     const fake = documentCookieFake()
 
@@ -23,8 +18,8 @@ describe("set_cookie_item", () => {
         value="bar"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set Domain", async () => {
@@ -38,8 +33,8 @@ describe("set_cookie_item", () => {
         domain="example.com"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; Domain=example.com")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; Domain=example.com")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set Path", async () => {
@@ -53,8 +48,8 @@ describe("set_cookie_item", () => {
         path="/path"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; Path=/path")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; Path=/path")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set Expires", async () => {
@@ -68,8 +63,8 @@ describe("set_cookie_item", () => {
         expires="Thu, 31 Oct 2021 07:28:00 GMT"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; Expires=Thu, 31 Oct 2021 07:28:00 GMT")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; Expires=Thu, 31 Oct 2021 07:28:00 GMT")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set Max-Age", async () => {
@@ -83,8 +78,8 @@ describe("set_cookie_item", () => {
         max-age="75"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; Max-Age=75")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; Max-Age=75")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set HTTPOnly", async () => {
@@ -98,8 +93,8 @@ describe("set_cookie_item", () => {
         http-only></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; HttpOnly")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; HttpOnly")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set Secure", async () => {
@@ -113,8 +108,8 @@ describe("set_cookie_item", () => {
         secure></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; Secure")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; Secure")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set SameSite", async () => {
@@ -128,8 +123,8 @@ describe("set_cookie_item", () => {
         same-site="strict"></turbo-stream>`,
     )
 
-    assert.equal(fake.firstArg, "foo=bar; SameSite=strict")
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls[0][0], "foo=bar; SameSite=strict")
+    assert.equal(fake.mock.calls.length, 1)
   })
 
   it("should set everything", async () => {
@@ -151,9 +146,9 @@ describe("set_cookie_item", () => {
     )
 
     assert.equal(
-      fake.firstArg,
+      fake.mock.calls[0][0],
       "foo=bar; Domain=example.com; Path=/path; Expires=Thu, 31 Oct 2021 07:28:00 GMT; Max-Age=15; HttpOnly; Secure; SameSite=strict",
     )
-    assert.equal(fake.callCount, 1)
+    assert.equal(fake.mock.calls.length, 1)
   })
 })

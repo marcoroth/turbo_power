@@ -1,6 +1,6 @@
 {
   "name": "turbo_power",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Power-pack for Turbo",
   "main": "dist/turbo_power.js",
   "module": "dist/turbo_power.js",
@@ -10,42 +10,37 @@
   "license": "MIT",
   "repository": "https://github.com/marcoroth/turbo_power",
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "start": "cd playground && yarn start",
     "prebuild": "yarn clean",
-    "build": "tsc --noEmit false --declaration true --emitDeclarationOnly true --outDir dist/types && rollup -c",
-    "watch": "rollup -wc",
-    "dev": "concurrently 'yarn run watch' 'yarn run start'",
+    "build": "tsc --noEmit false --declaration true --emitDeclarationOnly true --outDir dist/types && rolldown -c",
+    "watch": "rolldown -wc",
     "clean": "rimraf dist",
     "prerelease": "yarn build",
-    "test": "web-test-runner test/**/*.test.js",
-    "lint": "eslint .",
-    "format": "yarn lint --fix"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "oxlint && oxfmt --check",
+    "format": "oxlint --fix && oxfmt"
   },
   "devDependencies": {
-    "@hotwired/turbo": "^7.2.5",
-    "@open-wc/testing": "^4.0.0",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@rollup/plugin-terser": "^0.4.0",
-    "@rollup/plugin-typescript": "^12.1.0",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^6.18.0",
-    "@web/test-runner": "^0.20.0",
-    "concurrently": "^9.0.0",
-    "eslint": "^8.56.0",
-    "eslint-config-prettier": "^10.0.1",
-    "eslint-plugin-prettier": "^5.1.2",
-    "prettier": "^3.1.1",
-    "rimraf": "^5.0.1",
-    "rollup": "^4.1.5",
-    "rollup-plugin-filesize": "^10.0.0",
-    "sinon": "^21.0.0",
-    "sourcemap": "^0.1.0",
-    "tslib": "^2.6.2",
+    "@hotwired/turbo": "^8.0.0",
+    "@types/hotwired__turbo": "^8.0.14",
+    "@vitest/browser-playwright": "^5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "playwright": "^1.65.2",
+    "rimraf": "^6.1.0",
+    "rolldown": "1.5.0",
     "turbo-morph": "^0.2.0",
-    "typescript": "^5.3.3"
+    "typescript": "7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@hotwired/turbo": ">= 7.2"
+    "@hotwired/turbo": ">= 8.0.0"
   }
 }

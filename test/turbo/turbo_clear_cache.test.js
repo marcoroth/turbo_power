@@ -1,11 +1,11 @@
+import { describe, it, assert } from "vitest"
 import * as Turbo from "@hotwired/turbo"
-import { assert, oneEvent } from "@open-wc/testing"
-import { executeStream, registerAction, fixtureFile } from "../test_helpers"
+import { oneEvent, executeStream, registerAction, fixtureFile } from "../test_helpers"
 
 registerAction("turbo_clear_cache")
 
 describe("turbo_clear_cache", () => {
-  context("with history snapshots present", () => {
+  describe("with history snapshots present", () => {
     it("should clear the snapshots entries", async () => {
       Turbo.visit(fixtureFile("page1.html"))
       await oneEvent(document, "turbo:load")

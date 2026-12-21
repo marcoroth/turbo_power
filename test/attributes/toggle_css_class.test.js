@@ -1,48 +1,44 @@
-import sinon from "sinon"
-import { fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { vi, describe, it, assert } from "vitest"
+import { fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("toggle_css_class")
 
 describe("toggle_css_class", () => {
-  context("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
+  describe("warnings", () => {
     it("should do nothing and print warning if no classes were provided", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "classes" provided for Turbo Streams operation "toggle_css_class"'
 
       await fixture('<div id="element"></div>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="toggle_css_class" classes="" target="element"></turbo-stream>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
 
     it('should do nothing and print warning if "classes" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "classes" provided for Turbo Streams operation "toggle_css_class"'
 
       await fixture('<div id="element"></div>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="toggle_css_class" target="element"></turbo-stream>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should toggle one css class", async () => {
       await fixture('<div id="element"></div>')
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
