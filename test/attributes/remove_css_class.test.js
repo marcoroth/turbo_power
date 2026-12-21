@@ -1,49 +1,44 @@
-import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { vi, describe, it, assert } from "vitest"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("remove_css_class")
 
 describe("remove_css_class", () => {
-  context("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
+  describe("warnings", () => {
     it("should do nothing and print warning if no classes were provided", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "classes" provided for Turbo Streams operation "remove_css_class"'
 
       await fixture('<div id="element"></div>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="remove_css_class" classes="" target="element"></turbo-stream>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
 
     it('should do nothing and print warning if "classes" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "classes" provided for Turbo Streams operation "remove_css_class"'
 
       await fixture('<div id="element"></div>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="remove_css_class" target="element"></turbo-stream>')
 
       assert.equal(document.querySelector("#element").getAttribute("class"), null)
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should remove one css class", async () => {
       await fixture(html` <div id="element" class="one two"></div> `)
 
@@ -87,7 +82,7 @@ describe("remove_css_class", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should remove one css class", async () => {
       await fixture(html`
         <div id="element1" class="one two"></div>

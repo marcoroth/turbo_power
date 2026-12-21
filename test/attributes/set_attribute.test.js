@@ -1,47 +1,42 @@
-import sinon from "sinon"
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { vi, describe, it, assert } from "vitest"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_attribute")
 
 describe("set_attribute", () => {
-  context("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
+  describe("warnings", () => {
     it("should do nothing and print warning if attribute is empty", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
 
       await fixture('<div id="element"></div>')
 
       const expectedWarning = '[TurboPower] no "attribute" provided for Turbo Streams operation "set_attribute"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_attribute" attribute="" target="element"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
 
     it('should do nothing and print warning if "attribute" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
 
       await fixture('<div id="element"></div>')
 
       const expectedWarning = '[TurboPower] no "attribute" provided for Turbo Streams operation "set_attribute"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_attribute" target="element"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
   })
 
-  context("target", () => {
+  describe("target", () => {
     it("should set attribute with value", async () => {
       await fixture('<div id="element"></div>')
 
@@ -91,7 +86,7 @@ describe("set_attribute", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should set attribute with value", async () => {
       await fixture(html`
         <div id="element1"></div>

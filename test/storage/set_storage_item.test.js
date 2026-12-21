@@ -1,5 +1,4 @@
-import sinon from "sinon"
-import { assert } from "@open-wc/testing"
+import { vi, describe, it, beforeEach, afterEach, assert } from "vitest"
 import { executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_storage_item")
@@ -15,37 +14,33 @@ describe("set_storage_item", () => {
     sessionStorage.clear()
   })
 
-  context("warnings", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
+  describe("warnings", () => {
     it("should do nothing and print warning if attribute is empty", async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "key" provided for Turbo Streams operation "set_storage_item"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_storage_item" key=""></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
 
     it('should do nothing and print warning if "attribute" attribute is missing', async () => {
-      const fake = sinon.replace(console, "warn", sinon.fake())
+      const fake = vi.spyOn(console, "warn").mockImplementation(() => {})
       const expectedWarning = '[TurboPower] no "key" provided for Turbo Streams operation "set_storage_item"'
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_storage_item"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedWarning)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedWarning)
     })
   })
 
-  context("localStorage", () => {
+  describe("localStorage", () => {
     it("should set local storage item with value", async () => {
       assert.equal(localStorage.getItem("key1"), null)
       assert.equal(sessionStorage.getItem("key1"), null)
@@ -103,7 +98,7 @@ describe("set_storage_item", () => {
     })
   })
 
-  context("sessionStorage", () => {
+  describe("sessionStorage", () => {
     it('should set session storage item with value and "type=session"', async () => {
       assert.equal(sessionStorage.getItem("key6"), null)
       assert.equal(localStorage.getItem("key6"), null)

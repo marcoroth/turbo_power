@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "env": {
+    "browser": true
+  },
+  "ignorePatterns": [
+    "dist/"
+  ],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "none"
+      }
+    ],
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-base-to-string": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "test/**/*.test.js"
+      ],
+      "globals": {
+        "Turbo": "readonly",
+        "TurboPowerLocation": "readonly"
+      }
+    }
+  ]
+}

@@ -1,45 +1,40 @@
-import sinon from "sinon"
-import { fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { vi, describe, it, assert } from "vitest"
+import { fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("set_property")
 
 describe("set_property", () => {
-  context("errors", () => {
-    afterEach(() => {
-      sinon.restore()
-    })
-
+  describe("errors", () => {
     it('should do nothing and print warning if "name" attribute is empty', async () => {
-      const fake = sinon.replace(console, "error", sinon.fake())
+      const fake = vi.spyOn(console, "error").mockImplementation(() => {})
       const expectedError = '[TurboPower] no "name" provided for Turbo Streams operation "set_property"'
 
       await fixture('<div id="element"></div>')
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_property" name="" target="element" value=""></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedError)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedError)
     })
 
     it('should do nothing and print warning if "name" attribute is missing', async () => {
-      const fake = sinon.replace(console, "error", sinon.fake())
+      const fake = vi.spyOn(console, "error").mockImplementation(() => {})
       const expectedError = '[TurboPower] no "name" provided for Turbo Streams operation "set_property"'
 
       await fixture('<div id="element"></div>')
 
-      assert.equal(fake.callCount, 0)
+      assert.equal(fake.mock.calls.length, 0)
 
       await executeStream('<turbo-stream action="set_property" target="element"></turbo-stream>')
 
-      assert.equal(fake.callCount, 1)
-      assert.equal(fake.firstArg, expectedError)
+      assert.equal(fake.mock.calls.length, 1)
+      assert.equal(fake.mock.calls[0][0], expectedError)
     })
   })
 
-  context("application", () => {
+  describe("application", () => {
     it("should check a checkbox and then uncheck it", async () => {
       await fixture('<input id="element" type="checkbox" />')
 

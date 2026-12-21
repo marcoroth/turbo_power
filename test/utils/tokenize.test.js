@@ -1,39 +1,39 @@
-import { assert } from "@open-wc/testing"
-import { Utils } from "../../"
+import { describe, it, assert } from "vitest"
+import { Utils } from "../../src"
 const { tokenize } = Utils
 
 describe("utils.tokenize", () => {
-  context("null", () => {
+  describe("null", () => {
     it("returns empty array", () => {
       assert.deepEqual(tokenize(null), [])
     })
   })
 
-  context("empty string", () => {
+  describe("empty string", () => {
     it("returns empty array", () => {
       assert.deepEqual(tokenize(""), [])
     })
   })
 
-  context("string with no space", () => {
+  describe("string with no space", () => {
     it("returns tokenized array", () => {
       assert.deepEqual(tokenize("some"), ["some"])
     })
   })
 
-  context("simple string", () => {
+  describe("simple string", () => {
     it("returns tokenized array", () => {
       assert.deepEqual(tokenize("some thing"), ["some", "thing"])
     })
   })
 
-  context("string with muliple spaces space", () => {
+  describe("string with muliple spaces space", () => {
     it("returns tokenized array without empty entries", () => {
       assert.deepEqual(tokenize("some        thing      and     another"), ["some", "thing", "and", "another"])
     })
   })
 
-  context("string with special characters", () => {
+  describe("string with special characters", () => {
     it("returns tokenized array", () => {
       assert.deepEqual(tokenize("a_lot of-words with special--chars mixed__in"), [
         "a_lot",
