@@ -5,7 +5,7 @@ export function reset_form(this: StreamElement) {
 }
 
 export function input_select(this: StreamElement) {
-  this.targetElements.forEach((input: HTMLInputElement) => input.select())
+  this.targetElements.forEach((input: Element) => (input as HTMLInputElement).select())
 }
 
 export function registerFormActions(streamActions: TurboStreamActions) {

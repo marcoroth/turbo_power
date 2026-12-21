@@ -1,10 +1,10 @@
-import { html, fixture, assert } from "@open-wc/testing"
-import { executeStream, registerAction } from "../test_helpers"
+import { describe, it, assert } from "vitest"
+import { html, fixture, executeStream, registerAction } from "../test_helpers"
 
 registerAction("input_select")
 
 describe("input_select", () => {
-  context("target", () => {
+  describe("target", () => {
     it("should select the input text", async () => {
       await fixture(html` <input id="input" value="Hello World" /> `)
 
@@ -19,7 +19,7 @@ describe("input_select", () => {
     })
   })
 
-  context("targets", () => {
+  describe("targets", () => {
     it("should select the text of multiple inputs", async () => {
       await fixture(html`
         <input class="input" id="input1" value="First" />
