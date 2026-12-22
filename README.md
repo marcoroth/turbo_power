@@ -27,7 +27,7 @@
 
 `turbo_power` is a power-pack for Turbo Streams. It provides Turbo Streams with a bunch of new actions and additionally adds the `morph` action from [`turbo-morph`](https://github.com/marcoroth/turbo-morph).
 
-**Note:** Requires Turbo **7.2+**
+**Note:** Requires Turbo **8.0+**
 
 ## Getting Started
 
