@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@hotwired/turbo": "^8.0.0",
+    "@hotwired/turbo-rails": "^8.0.0",
     "@types/hotwired__turbo": "^8.0.14",
     "@vitest/browser-playwright": "^5.1.2",
     "oxfmt": "0.82.0",
