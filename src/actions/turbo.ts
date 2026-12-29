@@ -1,25 +1,4 @@
 import type { Action, StreamElement, VisitOptions } from "@hotwired/turbo"
-import Proxy from "../proxy"
-
-export function redirect_to(this: StreamElement) {
-  const url = this.getAttribute("url") || "/"
-  const turboAction = (this.getAttribute("turbo-action") || "advance") as Action
-  const turboFrame = this.getAttribute("turbo-frame")
-  const turbo = this.getAttribute("turbo") !== "false"
-  const options: Partial<VisitOptions> = {
-    action: turboAction,
-  }
-
-  if (turboFrame) {
-    options.frame = turboFrame
-  }
-
-  if (turbo && window.Turbo) {
-    window.Turbo.visit(url, options)
-  } else {
-    Proxy.location.assign(url)
-  }
-}
 
 export function turbo_visit(this: StreamElement) {
   const location = this.getAttribute("location") || "/"

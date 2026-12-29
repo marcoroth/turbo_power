@@ -4,15 +4,11 @@ import type { BrowserAdapter, TurboStreamAction, TurboStreamActions } from "@hot
 import * as ActionGroups from "./action_groups"
 import * as Actions from "./actions"
 import * as Utils from "./utils"
-import type { ActionGroup } from "./actions"
 
 export * as Actions from "./actions"
 export * as Utils from "./utils"
 
 export * from "./action_groups"
-export * as ActionGroups from "./action_groups"
-export { allActionGroups } from "./actions"
-export type { ActionGroup } from "./actions"
 
 declare global {
   interface Window {
@@ -24,8 +20,8 @@ declare global {
   }
 }
 
-export function initialize(streamActions: TurboStreamActions, actionGroups?: readonly ActionGroup[]): void {
-  Actions.register(streamActions, actionGroups)
+export function initialize(streamActions: TurboStreamActions, actions?: TurboStreamActions): void {
+  Actions.register(streamActions, actions)
 }
 
 export function register(name: string, action: TurboStreamAction, streamActions: TurboStreamActions) {
@@ -37,7 +33,5 @@ export default {
   register,
   Actions,
   Utils,
-  ActionGroups,
-  allActionGroups: Actions.allActionGroups,
   ...ActionGroups,
 }

@@ -1,6 +1,7 @@
-import type { TurboStreamAction, TurboStreamActions } from "@hotwired/turbo"
+import type { TurboStreamActions } from "@hotwired/turbo"
 
 import * as ActionGroups from "./action_groups"
+import { invoke } from "./actions/deprecated"
 
 export * from "./actions/attribute"
 export * from "./actions/browser"
@@ -18,20 +19,24 @@ export * from "./actions/turbo"
 export * from "./actions/turbo_frame"
 export * from "./actions/turbo_progress_bar"
 
-export type ActionGroup = Readonly<Record<string, TurboStreamAction>>
+const allActions: TurboStreamActions = Object.assign({}, ...Object.values(ActionGroups))
 
-export const allActionGroups: readonly ActionGroup[] = Object.freeze(Object.values(ActionGroups))
+export function register(streamActions: TurboStreamActions, actions: TurboStreamActions = allActions): void {
+  // `register` is exported next to the actions, skip it so that `{ ...Actions }` can be passed
+  const entries = Object.entries(actions).filter(([, action]) => action !== register)
 
-export function register(
-  streamActions: TurboStreamActions,
-  actionGroups: readonly ActionGroup[] = allActionGroups,
-): void {
-  actionGroups.forEach((group) => {
-    Object.entries(group).forEach(([name, action]) => {
-      // Don't replace an `invoke` action that another library already registered
-      if (group === ActionGroups.DeprecatedActions && streamActions[name]) return
+  entries.forEach(([name, action]) => {
+    if (typeof action !== "function") {
+      const hint = action ? ` If it's an action group, spread it: { ...${name} }` : ""
 
-      streamActions[name] = action
-    })
+      throw new TypeError(`[TurboPower] "${name}" is not a Turbo Stream action, expected a function.${hint}`)
+    }
+  })
+
+  entries.forEach(([name, action]) => {
+    // Don't replace an `invoke` action that another library already registered
+    if (action === invoke && streamActions[name]) return
+
+    streamActions[name] = action
   })
 }

@@ -1,37 +1,67 @@
 import { describe, it, assert } from "vitest"
 import * as TurboMorph from "turbo-morph"
+import * as ActionGroups from "../../src/action_groups"
 import TurboPower, * as Exports from "../../src"
 
-const { ActionGroups, allActionGroups, AttributeActions, BrowserActions, DeprecatedActions, MorphActions } = Exports
+const { Actions, AttributeActions, BrowserActions, DeprecatedActions, MorphActions } = Exports
 
 const actionFiles = import.meta.glob("../../src/actions/*.ts", { eager: true })
 const normalize = (name) => name.replaceAll("_", "").toLowerCase()
-const actionNames = (...groups) => groups.flatMap((group) => Object.keys(group)).sort()
+const allActions = Object.assign({}, ...Object.values(actionFiles))
 
 describe("initialize", () => {
-  it("registers every action when no groups are specified", () => {
+  it("registers every action by default", () => {
     const streamActions = {}
 
     TurboPower.initialize(streamActions)
 
-    assert.deepEqual(Object.keys(streamActions).sort(), actionNames(...Object.values(actionFiles)))
+    assert.deepEqual(streamActions, allActions)
     assert.isFunction(streamActions.add_css_class)
     assert.isFunction(streamActions.morph)
   })
 
-  it("registers only the provided action groups", () => {
+  it("registers a single group", () => {
     const streamActions = {}
 
-    TurboPower.initialize(streamActions, [AttributeActions, BrowserActions])
+    TurboPower.initialize(streamActions, BrowserActions)
 
-    assert.deepEqual(Object.keys(streamActions).sort(), actionNames(AttributeActions, BrowserActions))
-    assert.isUndefined(streamActions.morph)
+    assert.deepEqual(streamActions, { ...BrowserActions })
   })
 
-  it("registers nothing when an empty array is provided", () => {
+  it("registers groups, single actions and custom actions together", () => {
+    const streamActions = {}
+    const my_action = () => {}
+
+    TurboPower.initialize(streamActions, {
+      ...AttributeActions,
+      redirect_to: BrowserActions.redirect_to,
+      my_action,
+    })
+
+    assert.deepEqual(streamActions, { ...AttributeActions, redirect_to: Actions.redirect_to, my_action })
+  })
+
+  it("registers an action under a different name", () => {
     const streamActions = {}
 
-    TurboPower.initialize(streamActions, [])
+    TurboPower.initialize(streamActions, { visit: Actions.turbo_visit })
+
+    assert.deepEqual(streamActions, { visit: Actions.turbo_visit })
+  })
+
+  it("keeps previously registered actions", () => {
+    const streamActions = {}
+
+    TurboPower.initialize(streamActions, AttributeActions)
+    TurboPower.initialize(streamActions, BrowserActions)
+
+    assert.deepEqual(streamActions, { ...AttributeActions, ...BrowserActions })
+  })
+
+  it("registers nothing when an empty object is provided", () => {
+    const streamActions = {}
+
+    TurboPower.initialize(streamActions, {})
 
     assert.deepEqual(streamActions, {})
   })
@@ -39,10 +69,32 @@ describe("initialize", () => {
   it("registers the turbo-morph action with MorphActions", () => {
     const streamActions = {}
 
-    TurboPower.initialize(streamActions, [MorphActions])
+    TurboPower.initialize(streamActions, MorphActions)
 
-    assert.deepEqual(Object.keys(streamActions), ["morph"])
-    assert.strictEqual(streamActions.morph, TurboMorph.morph)
+    assert.deepEqual(streamActions, { morph: TurboMorph.morph })
+  })
+
+  it("accepts all of Actions without registering its register function", () => {
+    const streamActions = {}
+
+    TurboPower.initialize(streamActions, { ...Actions })
+
+    assert.deepEqual(streamActions, allActions)
+  })
+
+  it("throws for an unknown action without registering anything", () => {
+    const streamActions = {}
+
+    assert.throws(
+      () => TurboPower.initialize(streamActions, { ...BrowserActions, redirct_to: Actions.redirct_to }),
+      TypeError,
+      '[TurboPower] "redirct_to" is not a Turbo Stream action, expected a function.',
+    )
+    assert.deepEqual(streamActions, {})
+  })
+
+  it("hints at spreading when a group is passed as an action", () => {
+    assert.throws(() => TurboPower.initialize({}, { BrowserActions }), TypeError, "spread it: { ...BrowserActions }")
   })
 
   it("doesn't replace an existing invoke action", () => {
@@ -57,19 +109,9 @@ describe("initialize", () => {
   it("registers invoke when it doesn't exist yet", () => {
     const streamActions = {}
 
-    TurboPower.initialize(streamActions, [DeprecatedActions])
+    TurboPower.initialize(streamActions, DeprecatedActions)
 
-    assert.strictEqual(streamActions.invoke, DeprecatedActions.invoke)
-  })
-})
-
-describe("Actions.register", () => {
-  it("can be called directly with a subset of action groups", () => {
-    const streamActions = {}
-
-    TurboPower.Actions.register(streamActions, [AttributeActions])
-
-    assert.deepEqual(Object.keys(streamActions).sort(), actionNames(AttributeActions))
+    assert.deepEqual(streamActions, { invoke: Actions.invoke })
   })
 })
 
@@ -93,7 +135,6 @@ describe("action groups", () => {
       assert.deepEqual(Object.keys(ActionGroups[groupName]), Object.keys(file))
       assert.strictEqual(Exports[groupName], ActionGroups[groupName])
       assert.strictEqual(TurboPower[groupName], ActionGroups[groupName])
-      assert.include(allActionGroups, ActionGroups[groupName])
 
       Object.entries(file).forEach(([name, action]) => {
         assert.isFunction(action, `${name} is an action`)

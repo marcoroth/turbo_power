@@ -1,7 +1,28 @@
-import type { StreamElement } from "@hotwired/turbo"
+import type { Action, StreamElement, VisitOptions } from "@hotwired/turbo"
+import Proxy from "../proxy"
 
 export function reload(this: StreamElement) {
   window.location.reload()
+}
+
+export function redirect_to(this: StreamElement) {
+  const url = this.getAttribute("url") || "/"
+  const turboAction = (this.getAttribute("turbo-action") || "advance") as Action
+  const turboFrame = this.getAttribute("turbo-frame")
+  const turbo = this.getAttribute("turbo") !== "false"
+  const options: Partial<VisitOptions> = {
+    action: turboAction,
+  }
+
+  if (turboFrame) {
+    options.frame = turboFrame
+  }
+
+  if (turbo && window.Turbo) {
+    window.Turbo.visit(url, options)
+  } else {
+    Proxy.location.assign(url)
+  }
 }
 
 export function scroll_into_view(this: StreamElement) {
