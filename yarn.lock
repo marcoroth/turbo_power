@@ -1071,10 +1071,10 @@ totalist@^3.0.0:
   resolved "https://registry.yarnpkg.com/totalist/-/totalist-3.0.1.tgz#ba3a3d600c915b1a97872348f79c127475f6acf8"
   integrity sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==
 
-turbo-morph@^0.3.0:
-  version "0.3.0"
-  resolved "https://registry.yarnpkg.com/turbo-morph/-/turbo-morph-0.3.0.tgz#0ac6e43d76ee1933259d89f7ff19a3911cda1430"
-  integrity sha512-oG83PW6FaHJPfONKdrsfuObFTEN83j/AWflGQ9OI2rHItcOZCxmxjyJxfCHjA1gG6CYhMzdWa24pASIT2KvQMA==
+turbo-morph@^0.3.1:
+  version "0.3.1"
+  resolved "https://registry.yarnpkg.com/turbo-morph/-/turbo-morph-0.3.1.tgz#430e46a07997dcfb91a139f6592dbee8a3fc9409"
+  integrity sha512-A3CGvaJdCk+M8urH44Ze11iiLNhdEDhkB45ezEMaSvNKAhRI/Wm3AKwlhgEtbre+FvkojQCuFXKgYot67C9tRA==
   dependencies:
     morphdom ">= 2.6, < 2.7"
 
