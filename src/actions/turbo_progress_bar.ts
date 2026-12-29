@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 export function turbo_progress_bar_set_value(this: StreamElement) {
   const value = this.getAttribute("value") || 0
@@ -12,10 +12,4 @@ export function turbo_progress_bar_show(this: StreamElement) {
 
 export function turbo_progress_bar_hide(this: StreamElement) {
   window.Turbo.navigator.adapter.progressBar.hide()
-}
-
-export function registerTurboProgressBarActions(streamActions: TurboStreamActions) {
-  streamActions.turbo_progress_bar_set_value = turbo_progress_bar_set_value
-  streamActions.turbo_progress_bar_show = turbo_progress_bar_show
-  streamActions.turbo_progress_bar_hide = turbo_progress_bar_hide
 }
