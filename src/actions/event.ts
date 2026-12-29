@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 export function dispatch_event(this: StreamElement) {
   const name = this.getAttribute("name")
@@ -27,8 +27,4 @@ export function dispatch_event(this: StreamElement) {
       `Error: "${error.message}"`,
     )
   }
-}
-
-export function registerEventsActions(streamActions: TurboStreamActions) {
-  streamActions.dispatch_event = dispatch_event
 }

@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 import { camelize, typecast } from "../utils"
 
 const PERMITTED_ATTRIBUTES = [
@@ -41,8 +41,4 @@ export function notification(this: StreamElement) {
       }
     })
   }
-}
-
-export function registerNotificationActions(streamActions: TurboStreamActions) {
-  streamActions.notification = notification
 }

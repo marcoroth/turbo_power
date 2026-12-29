@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 import { camelize, typecast, tokenize } from "../utils"
 
@@ -136,19 +136,4 @@ export function replace_css_class(this: StreamElement) {
   } else {
     console.warn(`[TurboPower] no "from" or "to" class provided for Turbo Streams operation "replace_css_class"`)
   }
-}
-
-export function registerAttributesActions(streamActions: TurboStreamActions) {
-  streamActions.add_css_class = add_css_class
-  streamActions.remove_css_class = remove_css_class
-  streamActions.remove_attribute = remove_attribute
-  streamActions.set_attribute = set_attribute
-  streamActions.toggle_attribute = toggle_attribute
-  streamActions.set_dataset_attribute = set_dataset_attribute
-  streamActions.set_property = set_property
-  streamActions.set_style = set_style
-  streamActions.set_styles = set_styles
-  streamActions.set_value = set_value
-  streamActions.toggle_css_class = toggle_css_class
-  streamActions.replace_css_class = replace_css_class
 }

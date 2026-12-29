@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 export function reload(this: StreamElement) {
   window.location.reload()
@@ -52,13 +52,4 @@ export function set_beforeunload(this: StreamElement) {
 
 export function clear_beforeunload(this: StreamElement) {
   window.removeEventListener("beforeunload", beforeUnloadHandler)
-}
-
-export function registerBrowserActions(streamActions: TurboStreamActions) {
-  streamActions.reload = reload
-  streamActions.scroll_into_view = scroll_into_view
-  streamActions.set_focus = set_focus
-  streamActions.set_title = set_title
-  streamActions.set_beforeunload = set_beforeunload
-  streamActions.clear_beforeunload = clear_beforeunload
 }

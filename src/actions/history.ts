@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 export function push_state(this: StreamElement) {
   const url = this.getAttribute("url")
@@ -27,12 +27,4 @@ export function history_forward(this: StreamElement) {
 export function history_go(this: StreamElement) {
   const delta = Number(this.getAttribute("delta")) || 0
   window.history.go(delta)
-}
-
-export function registerHistoryActions(streamActions: TurboStreamActions) {
-  streamActions.push_state = push_state
-  streamActions.replace_state = replace_state
-  streamActions.history_back = history_back
-  streamActions.history_forward = history_forward
-  streamActions.history_go = history_go
 }

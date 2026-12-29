@@ -52,7 +52,7 @@ import * as Turbo from '@hotwired/turbo'
 
 ### Registering only specific actions
 
-By default `initialize` registers every action. If you only need a subset, pass an array of action groups as the second argument and only those groups will be registered (the `morph` action is always registered regardless — see below):
+By default `initialize` registers every action. If you only need a subset, pass an array of action groups as the second argument and only the actions in those groups will be registered:
 
 ```js
 // application.js
@@ -65,9 +65,9 @@ TurboPower.initialize(Turbo.StreamActions, [AttributeActions, BrowserActions])
 
 The available action groups are:
 
-`AttributeActions`, `BrowserActions`, `DebugActions`, `DeprecatedActions` (deprecated), `DocumentActions`, `DOMActions`, `EventActions`, `FormActions`, `HistoryActions`, `NotificationActions`, `StorageActions`, `TurboActions`, `TurboProgressBarActions` and `TurboFrameActions`.
+`AttributeActions`, `BrowserActions`, `DebugActions`, `DeprecatedActions` (deprecated), `DocumentActions`, `DOMActions`, `EventActions`, `FormActions`, `HistoryActions`, `MorphActions`, `NotificationActions`, `StorageActions`, `TurboActions`, `TurboFrameActions` and `TurboProgressBarActions`.
 
-The `morph` action from [`turbo-morph`](https://github.com/marcoroth/turbo-morph) is always registered, regardless of which action groups you pass.
+`MorphActions` contains the `morph` action from [`turbo-morph`](https://github.com/marcoroth/turbo-morph).
 
 ## Getting Started with Rails
 

@@ -1,7 +1,7 @@
 import * as Turbo from "@hotwired/turbo"
 import type { BrowserAdapter, TurboStreamAction, TurboStreamActions } from "@hotwired/turbo"
 
-import * as TurboMorph from "turbo-morph"
+import * as ActionGroups from "./action_groups"
 import * as Actions from "./actions"
 import * as Utils from "./utils"
 import type { ActionGroup } from "./actions"
@@ -9,24 +9,9 @@ import type { ActionGroup } from "./actions"
 export * as Actions from "./actions"
 export * as Utils from "./utils"
 
-export {
-  ActionGroups,
-  allActionGroups,
-  AttributeActions,
-  BrowserActions,
-  DebugActions,
-  DeprecatedActions,
-  DocumentActions,
-  DOMActions,
-  EventActions,
-  FormActions,
-  HistoryActions,
-  NotificationActions,
-  StorageActions,
-  TurboActions,
-  TurboProgressBarActions,
-  TurboFrameActions,
-} from "./actions"
+export * from "./action_groups"
+export * as ActionGroups from "./action_groups"
+export { allActionGroups } from "./actions"
 export type { ActionGroup } from "./actions"
 
 declare global {
@@ -40,7 +25,6 @@ declare global {
 }
 
 export function initialize(streamActions: TurboStreamActions, actionGroups?: readonly ActionGroup[]): void {
-  TurboMorph.initialize(streamActions)
   Actions.register(streamActions, actionGroups)
 }
 
@@ -53,7 +37,7 @@ export default {
   register,
   Actions,
   Utils,
-  ActionGroups: Actions.ActionGroups,
+  ActionGroups,
   allActionGroups: Actions.allActionGroups,
-  ...Actions.ActionGroups,
+  ...ActionGroups,
 }

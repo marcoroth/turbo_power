@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 function storage(type: string | null): Storage {
   return type === "session" ? window.sessionStorage : window.localStorage
@@ -31,10 +31,4 @@ export function remove_storage_item(this: StreamElement) {
   } else {
     console.warn(`[TurboPower] no "key" provided for Turbo Streams operation "remove_storage_item"`)
   }
-}
-
-export function registerStorageActions(streamActions: TurboStreamActions) {
-  streamActions.clear_storage = clear_storage
-  streamActions.set_storage_item = set_storage_item
-  streamActions.remove_storage_item = remove_storage_item
 }

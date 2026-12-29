@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 export function graft(this: StreamElement) {
   const selector = this.getAttribute("parent")
@@ -67,14 +67,4 @@ export function text_content(this: StreamElement) {
   const text = this.getAttribute("text") || ""
 
   this.targetElements.forEach((element: Element) => (element.textContent = text))
-}
-
-export function registerDOMActions(streamActions: TurboStreamActions) {
-  streamActions.graft = graft
-  streamActions.inner_html = inner_html
-  streamActions.insert_adjacent_html = insert_adjacent_html
-  streamActions.insert_adjacent_text = insert_adjacent_text
-  streamActions.outer_html = outer_html
-  streamActions.text_content = text_content
-  streamActions.set_meta = set_meta
 }

@@ -1,4 +1,4 @@
-import type { Action, StreamElement, TurboStreamActions, VisitOptions } from "@hotwired/turbo"
+import type { Action, StreamElement, VisitOptions } from "@hotwired/turbo"
 import Proxy from "../proxy"
 
 export function redirect_to(this: StreamElement) {
@@ -38,10 +38,4 @@ export function turbo_visit(this: StreamElement) {
 
 export function turbo_clear_cache() {
   window.Turbo.cache.clear()
-}
-
-export function registerTurboActions(streamActions: TurboStreamActions) {
-  streamActions.redirect_to = redirect_to
-  streamActions.turbo_visit = turbo_visit
-  streamActions.turbo_clear_cache = turbo_clear_cache
 }
