@@ -27,7 +27,7 @@
 
 `turbo_power` is a power-pack for Turbo Streams. It provides Turbo Streams with a bunch of new actions and additionally adds the `morph` action from [`turbo-morph`](https://github.com/marcoroth/turbo-morph).
 
-**Note:** Requires Turbo **7.2+**
+**Note:** Requires Turbo **8.0+**
 
 ## Getting Started
 
@@ -115,6 +115,7 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 ### Form Actions
 
 * `turbo_stream.reset_form(target, **attributes)`
+* `turbo_stream.input_select(target, **attributes)`
 
 
 ### Storage Actions
@@ -139,6 +140,8 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
   * `turbo_stream.scroll_into_view(targets, behavior:,  block:, inline:)`
 * `turbo_stream.set_focus(target, **attributes)`
 * `turbo_stream.set_title(title, **attributes)`
+* `turbo_stream.set_beforeunload(**attributes)`
+* `turbo_stream.clear_beforeunload(**attributes)`
 
 
 ### Document Actions
@@ -170,6 +173,7 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 ### Turbo Actions
 
 * `turbo_stream.redirect_to(url, turbo_action = nil, turbo_frame = nil, **attributes)`
+* `turbo_stream.turbo_visit(location, turbo_action = "advance", turbo_frame = nil, **attributes)`
 * `turbo_stream.turbo_clear_cache()`
 
 
