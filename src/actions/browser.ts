@@ -1,7 +1,28 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { Action, StreamElement, VisitOptions } from "@hotwired/turbo"
+import Proxy from "../proxy"
 
 export function reload(this: StreamElement) {
   window.location.reload()
+}
+
+export function redirect_to(this: StreamElement) {
+  const url = this.getAttribute("url") || "/"
+  const turboAction = (this.getAttribute("turbo-action") || "advance") as Action
+  const turboFrame = this.getAttribute("turbo-frame")
+  const turbo = this.getAttribute("turbo") !== "false"
+  const options: Partial<VisitOptions> = {
+    action: turboAction,
+  }
+
+  if (turboFrame) {
+    options.frame = turboFrame
+  }
+
+  if (turbo && window.Turbo) {
+    window.Turbo.visit(url, options)
+  } else {
+    Proxy.location.assign(url)
+  }
 }
 
 export function scroll_into_view(this: StreamElement) {
@@ -41,9 +62,15 @@ export function set_title(this: StreamElement) {
   titleElement.textContent = title
 }
 
-export function registerBrowserActions(streamActions: TurboStreamActions) {
-  streamActions.reload = reload
-  streamActions.scroll_into_view = scroll_into_view
-  streamActions.set_focus = set_focus
-  streamActions.set_title = set_title
+function beforeUnloadHandler(event: BeforeUnloadEvent) {
+  event.preventDefault()
+  event.returnValue = "" // some browsers require returnValue set to show the prompt
+}
+
+export function set_beforeunload(this: StreamElement) {
+  window.addEventListener("beforeunload", beforeUnloadHandler)
+}
+
+export function clear_beforeunload(this: StreamElement) {
+  window.removeEventListener("beforeunload", beforeUnloadHandler)
 }

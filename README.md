@@ -27,7 +27,7 @@
 
 `turbo_power` is a power-pack for Turbo Streams. It provides Turbo Streams with a bunch of new actions and additionally adds the `morph` action from [`turbo-morph`](https://github.com/marcoroth/turbo-morph).
 
-**Note:** Requires Turbo **7.2+**
+**Note:** Requires Turbo **8.0+**
 
 ## Getting Started
 
@@ -50,6 +50,55 @@ import * as Turbo from '@hotwired/turbo'
 > yarn add --dev @types/hotwired__turbo
 > ```
 
+### Registering only specific actions
+
+By default `initialize` registers every action. If you only need some of them, pass an object with the actions you want as the second argument:
+
+```js
+// application.js
+import * as Turbo from '@hotwired/turbo'
+
+import TurboPower, { AttributeActions, BrowserActions } from 'turbo_power'
+
+TurboPower.initialize(Turbo.StreamActions, { ...AttributeActions, ...BrowserActions })
+```
+
+Every action belongs to a group, and every group is exported as a constant. See [Custom Actions](#custom-actions) for the actions in each group:
+
+| Group                                                     | Constant                  |
+|-----------------------------------------------------------|---------------------------|
+| [DOM Actions](#dom-actions)                               | `DOMActions`              |
+| [Morph Actions](#morph-actions)                           | `MorphActions`            |
+| [Attribute Actions](#attribute-actions)                   | `AttributeActions`        |
+| [Event Actions](#event-actions)                           | `EventActions`            |
+| [Form Actions](#form-actions)                             | `FormActions`             |
+| [Storage Actions](#storage-actions)                       | `StorageActions`          |
+| [Browser Actions](#browser-actions)                       | `BrowserActions`          |
+| [Document Actions](#document-actions)                     | `DocumentActions`         |
+| [Browser History Actions](#browser-history-actions)       | `HistoryActions`          |
+| [Debug Actions](#debug-actions)                           | `DebugActions`            |
+| [Notification Actions](#notification-actions)             | `NotificationActions`     |
+| [Turbo Actions](#turbo-actions)                           | `TurboActions`            |
+| [Turbo Progress Bar Actions](#turbo-progress-bar-actions) | `TurboProgressBarActions` |
+| [Turbo Frame Actions](#turbo-frame-actions)               | `TurboFrameActions`       |
+| Deprecated Actions                                        | `DeprecatedActions`       |
+
+The groups are also available on the default export, for example as `TurboPower.BrowserActions`.
+
+You can mix groups with single actions and your own actions. The key is the name the action is registered with:
+
+```js
+import TurboPower, { AttributeActions, BrowserActions } from 'turbo_power'
+
+TurboPower.initialize(Turbo.StreamActions, {
+  ...AttributeActions,
+  redirect_to: BrowserActions.redirect_to,
+  my_action() {
+    console.log(this.targetElements)
+  },
+})
+```
+
 ## Getting Started with Rails
 
 Checkout the instructions in the [`turbo_power-rails`](https://github.com/marcoroth/turbo_power-rails) repo.
@@ -62,8 +111,9 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 ### DOM Actions
 
+Constant: `DOMActions`
+
 * `turbo_stream.graft(target, parent, **attributes)`
-* [`turbo_stream.morph(target, html = nil, **attributes, &block)`](https://github.com/marcoroth/turbo-morph)
 * `turbo_stream.inner_html(target, html = nil, **attributes, &block)`
 * `turbo_stream.insert_adjacent_html(target, html = nil, position: 'beforeend', **attributes, &block)`
 * `turbo_stream.insert_adjacent_text(target, text, position: 'beforebegin', **attributes)`
@@ -72,7 +122,16 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 * `turbo_stream.set_meta(name, content)`
 
 
+### Morph Actions
+
+Constant: `MorphActions`
+
+* [`turbo_stream.morph(target, html = nil, **attributes, &block)`](https://github.com/marcoroth/turbo-morph)
+
+
 ### Attribute Actions
+
+Constant: `AttributeActions`
 
 * `turbo_stream.add_css_class(target, classes, **attributes)`
 * `turbo_stream.remove_attribute(target, attribute, **attributes)`
@@ -90,15 +149,22 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 ### Event Actions
 
+Constant: `EventActions`
+
 * `turbo_stream.dispatch_event(target, name, detail: {}, **attributes)`
 
 
 ### Form Actions
 
+Constant: `FormActions`
+
 * `turbo_stream.reset_form(target, **attributes)`
+* `turbo_stream.input_select(target, **attributes)`
 
 
 ### Storage Actions
+
+Constant: `StorageActions`
 
 * `turbo_stream.clear_storage(type, **attributes)`
 * `turbo_stream.clear_local_storage(**attributes)`
@@ -113,22 +179,31 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 ### Browser Actions
 
+Constant: `BrowserActions`
+
 * `turbo_stream.reload(**attributes)`
+* `turbo_stream.redirect_to(url, turbo_action = nil, turbo_frame = nil, **attributes)`
 * `turbo_stream.scroll_into_view(**attributes)`
   * `turbo_stream.scroll_into_view(targets)`
   * `turbo_stream.scroll_into_view(targets, align_to_top)`
   * `turbo_stream.scroll_into_view(targets, behavior:,  block:, inline:)`
 * `turbo_stream.set_focus(target, **attributes)`
 * `turbo_stream.set_title(title, **attributes)`
+* `turbo_stream.set_beforeunload(**attributes)`
+* `turbo_stream.clear_beforeunload(**attributes)`
 
 
 ### Document Actions
+
+Constant: `DocumentActions`
 
 * `turbo_stream.set_cookie(cookie, **attributes)`
 * `turbo_stream.set_cookie_item(key, value, **attributes)`
 
 
 ### Browser History Actions
+
+Constant: `HistoryActions`
 
 * `turbo_stream.history_back(**attributes)`
 * `turbo_stream.history_forward(**attributes)`
@@ -139,22 +214,30 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 ### Debug Actions
 
+Constant: `DebugActions`
+
 * `turbo_stream.console_log(message, level = :log)`
 * `turbo_stream.console_table(data, columns)`
 
 
 ### Notification Actions
 
+Constant: `NotificationActions`
+
 * `turbo_stream.notification(title, **options)`
 
 
 ### Turbo Actions
 
-* `turbo_stream.redirect_to(url, turbo_action = nil, turbo_frame = nil, **attributes)`
+Constant: `TurboActions`
+
+* `turbo_stream.turbo_visit(location, turbo_action = "advance", turbo_frame = nil, **attributes)`
 * `turbo_stream.turbo_clear_cache()`
 
 
 ### Turbo Progress Bar Actions
+
+Constant: `TurboProgressBarActions`
 
 * `turbo_stream.turbo_progress_bar_show()`
 * `turbo_stream.turbo_progress_bar_hide()`
@@ -163,9 +246,10 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 ### Turbo Frame Actions
 
+Constant: `TurboFrameActions`
+
 * `turbo_stream.turbo_frame_reload(frame_id)`
 * `turbo_stream.turbo_frame_set_src(frame_id, src)`
-
 
 
 ## Previous Art

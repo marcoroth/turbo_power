@@ -1,4 +1,4 @@
-import type { StreamElement, TurboStreamActions } from "@hotwired/turbo"
+import type { StreamElement } from "@hotwired/turbo"
 
 // turbo_stream.console_log(message, level = :log)
 export function console_log(this: StreamElement) {
@@ -16,9 +16,4 @@ export function console_table(this: StreamElement) {
   const columns = JSON.parse(this.getAttribute("columns") || "[]")
 
   console.table(data, columns)
-}
-
-export function registerDebugActions(streamActions: TurboStreamActions) {
-  streamActions.console_log = console_log
-  streamActions.console_table = console_table
 }
