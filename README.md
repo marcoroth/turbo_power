@@ -81,7 +81,7 @@ Every action belongs to a group, and every group is exported as a constant. See 
 | [Turbo Actions](#turbo-actions)                           | `TurboActions`            |
 | [Turbo Progress Bar Actions](#turbo-progress-bar-actions) | `TurboProgressBarActions` |
 | [Turbo Frame Actions](#turbo-frame-actions)               | `TurboFrameActions`       |
-| Deprecated Actions                                        | `DeprecatedActions`       |
+| Deprecated Actions (`invoke`)                             | `DeprecatedActions`       |
 
 The groups are also available on the default export, for example as `TurboPower.BrowserActions`.
 
@@ -113,53 +113,53 @@ Checkout the doc of the [`django-turbo-helper`](https://github.com/rails-inspire
 
 Constant: `DOMActions`
 
-* `turbo_stream.graft(target, parent, **attributes)`
-* `turbo_stream.inner_html(target, html = nil, **attributes, &block)`
-* `turbo_stream.insert_adjacent_html(target, html = nil, position: 'beforeend', **attributes, &block)`
-* `turbo_stream.insert_adjacent_text(target, text, position: 'beforebegin', **attributes)`
-* `turbo_stream.outer_html(target, html = nil, **attributes, &block)`
-* `turbo_stream.text_content(target, text, **attributes)`
-* `turbo_stream.set_meta(name, content)`
+* `turbo_stream.graft(targets, parent, **attributes)`
+* `turbo_stream.inner_html(targets, html = nil, **attributes, &block)`
+* `turbo_stream.insert_adjacent_html(targets, html = nil, position: 'beforeend', **attributes, &block)`
+* `turbo_stream.insert_adjacent_text(targets, text, position: 'beforebegin', **attributes)`
+* `turbo_stream.outer_html(targets, html = nil, **attributes, &block)`
+* `turbo_stream.text_content(targets, text, **attributes)`
+* `turbo_stream.set_meta(name, content, **attributes)`
 
 
 ### Morph Actions
 
 Constant: `MorphActions`
 
-* [`turbo_stream.morph(target, html = nil, **attributes, &block)`](https://github.com/marcoroth/turbo-morph)
+* [`turbo_stream.morph(targets, html = nil, **attributes, &block)`](https://github.com/marcoroth/turbo-morph)
 
 
 ### Attribute Actions
 
 Constant: `AttributeActions`
 
-* `turbo_stream.add_css_class(target, classes, **attributes)`
-* `turbo_stream.remove_attribute(target, attribute, **attributes)`
-* `turbo_stream.remove_css_class(target, classes, **attributes)`
-* `turbo_stream.set_attribute(target, attribute, value, **attributes)`
-* `turbo_stream.set_dataset_attribute(target, attribute, value, **attributes)`
-* `turbo_stream.set_property(target, property, value, **attributes)`
-* `turbo_stream.set_style(target, name, value, **attributes)`
-* `turbo_stream.set_styles(target, styles, **attributes)`
-* `turbo_stream.set_value(target, value, **attributes)`
-* `turbo_stream.toggle_attribute(target, attribute, force, **attributes)`
-* `turbo_stream.toggle_css_class(target, classes, **attributes)`
-* `turbo_stream.replace_css_class(target, from, to, **attributes)`
+* `turbo_stream.add_css_class(targets, classes, **attributes)`
+* `turbo_stream.remove_attribute(targets, attribute, **attributes)`
+* `turbo_stream.remove_css_class(targets, classes, **attributes)`
+* `turbo_stream.set_attribute(targets, attribute, value, **attributes)`
+* `turbo_stream.set_dataset_attribute(targets, attribute, value, **attributes)`
+* `turbo_stream.set_property(targets, name, value, **attributes)`
+* `turbo_stream.set_style(targets, name, value, **attributes)`
+* `turbo_stream.set_styles(targets, styles, **attributes)`
+* `turbo_stream.set_value(targets, value, **attributes)`
+* `turbo_stream.toggle_attribute(targets, attribute, force = "false", **attributes)`
+* `turbo_stream.toggle_css_class(targets, classes, **attributes)`
+* `turbo_stream.replace_css_class(targets, from, to, **attributes)`
 
 
 ### Event Actions
 
 Constant: `EventActions`
 
-* `turbo_stream.dispatch_event(target, name, detail: {}, **attributes)`
+* `turbo_stream.dispatch_event(targets, name, detail: {}, **attributes)`
 
 
 ### Form Actions
 
 Constant: `FormActions`
 
-* `turbo_stream.reset_form(target, **attributes)`
-* `turbo_stream.input_select(target, **attributes)`
+* `turbo_stream.reset_form(targets, **attributes)`
+* `turbo_stream.input_select(targets, **attributes)`
 
 
 ### Storage Actions
@@ -182,12 +182,12 @@ Constant: `StorageActions`
 Constant: `BrowserActions`
 
 * `turbo_stream.reload(**attributes)`
-* `turbo_stream.redirect_to(url, turbo_action = nil, turbo_frame = nil, **attributes)`
+* `turbo_stream.redirect_to(url, turbo_action = "advance", turbo_frame = nil, **attributes)`
 * `turbo_stream.scroll_into_view(**attributes)`
   * `turbo_stream.scroll_into_view(targets)`
   * `turbo_stream.scroll_into_view(targets, align_to_top)`
-  * `turbo_stream.scroll_into_view(targets, behavior:,  block:, inline:)`
-* `turbo_stream.set_focus(target, **attributes)`
+  * `turbo_stream.scroll_into_view(targets, behavior:, block:, inline:)`
+* `turbo_stream.set_focus(targets, **attributes)`
 * `turbo_stream.set_title(title, **attributes)`
 * `turbo_stream.set_beforeunload(**attributes)`
 * `turbo_stream.clear_beforeunload(**attributes)`
@@ -207,9 +207,9 @@ Constant: `HistoryActions`
 
 * `turbo_stream.history_back(**attributes)`
 * `turbo_stream.history_forward(**attributes)`
-* `turbo_stream.history_go(delta, **attributes)`
-* `turbo_stream.push_state(url, title = nil, state = nil, **attributes)`
-* `turbo_stream.replace_state(url, title = nil, state = nil, **attributes)`
+* `turbo_stream.history_go(delta = 0, **attributes)`
+* `turbo_stream.push_state(url, title = "", state = {}, **attributes)`
+* `turbo_stream.replace_state(url, title = "", state = {}, **attributes)`
 
 > [!NOTE]
 > `push_state` and `replace_state` use the browser's history directly, so Turbo Drive can't restore the page when navigating back to these entries. Use [`turbo_history_push` and `turbo_history_replace`](#turbo-actions) if your app uses Turbo Drive.
@@ -219,15 +219,15 @@ Constant: `HistoryActions`
 
 Constant: `DebugActions`
 
-* `turbo_stream.console_log(message, level = :log)`
-* `turbo_stream.console_table(data, columns)`
+* `turbo_stream.console_log(message, level = :log, **attributes)`
+* `turbo_stream.console_table(data, columns, **attributes)`
 
 
 ### Notification Actions
 
 Constant: `NotificationActions`
 
-* `turbo_stream.notification(title, **options)`
+* `turbo_stream.notification(title, **attributes)`
 
 
 ### Turbo Actions
@@ -237,24 +237,24 @@ Constant: `TurboActions`
 * `turbo_stream.turbo_visit(location, turbo_action = "advance", turbo_frame = nil, **attributes)`
 * `turbo_stream.turbo_history_push(url, **attributes)`
 * `turbo_stream.turbo_history_replace(url, **attributes)`
-* `turbo_stream.turbo_clear_cache()`
+* `turbo_stream.turbo_clear_cache(**attributes)`
 
 
 ### Turbo Progress Bar Actions
 
 Constant: `TurboProgressBarActions`
 
-* `turbo_stream.turbo_progress_bar_show()`
-* `turbo_stream.turbo_progress_bar_hide()`
-* `turbo_stream.turbo_progress_bar_set_value(value)`
+* `turbo_stream.turbo_progress_bar_show(**attributes)`
+* `turbo_stream.turbo_progress_bar_hide(**attributes)`
+* `turbo_stream.turbo_progress_bar_set_value(value, **attributes)`
 
 
 ### Turbo Frame Actions
 
 Constant: `TurboFrameActions`
 
-* `turbo_stream.turbo_frame_reload(frame_id)`
-* `turbo_stream.turbo_frame_set_src(frame_id, src)`
+* `turbo_stream.turbo_frame_reload(frame_id, **attributes)`
+* `turbo_stream.turbo_frame_set_src(frame_id, src, **attributes)`
 
 
 ## Previous Art
