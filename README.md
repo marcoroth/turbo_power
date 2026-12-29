@@ -208,8 +208,11 @@ Constant: `HistoryActions`
 * `turbo_stream.history_back(**attributes)`
 * `turbo_stream.history_forward(**attributes)`
 * `turbo_stream.history_go(delta, **attributes)`
-* `turbo_stream.push_state(url, **attributes)`
-* `turbo_stream.replace_state(url, **attributes)`
+* `turbo_stream.push_state(url, title = nil, state = nil, **attributes)`
+* `turbo_stream.replace_state(url, title = nil, state = nil, **attributes)`
+
+> [!NOTE]
+> `push_state` and `replace_state` use the browser's history directly, so Turbo Drive can't restore the page when navigating back to these entries. Use [`turbo_push_state` and `turbo_replace_state`](#turbo-actions) if your app uses Turbo Drive.
 
 
 ### Debug Actions
@@ -232,6 +235,8 @@ Constant: `NotificationActions`
 Constant: `TurboActions`
 
 * `turbo_stream.turbo_visit(location, turbo_action = "advance", turbo_frame = nil, **attributes)`
+* `turbo_stream.turbo_push_state(url, **attributes)`
+* `turbo_stream.turbo_replace_state(url, **attributes)`
 * `turbo_stream.turbo_clear_cache()`
 
 

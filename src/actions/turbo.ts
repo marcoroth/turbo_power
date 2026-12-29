@@ -15,6 +15,20 @@ export function turbo_visit(this: StreamElement) {
   window.Turbo.visit(location, options)
 }
 
+export function turbo_push_state(this: StreamElement) {
+  const url = this.getAttribute("url")
+  if (!url) return
+
+  window.Turbo.session.history.push(new URL(url, document.baseURI))
+}
+
+export function turbo_replace_state(this: StreamElement) {
+  const url = this.getAttribute("url")
+  if (!url) return
+
+  window.Turbo.session.history.replace(new URL(url, document.baseURI))
+}
+
 export function turbo_clear_cache() {
   window.Turbo.cache.clear()
 }

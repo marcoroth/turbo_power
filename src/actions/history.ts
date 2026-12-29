@@ -1,18 +1,19 @@
-import * as Turbo from "@hotwired/turbo"
 import type { StreamElement } from "@hotwired/turbo"
 
 export function push_state(this: StreamElement) {
   const url = this.getAttribute("url")
-  if (!url) return
+  const state = this.getAttribute("state")
+  const title = this.getAttribute("title") || ""
 
-  Turbo.session.history.push(new URL(url, document.baseURI))
+  window.history.pushState(state, title, url)
 }
 
 export function replace_state(this: StreamElement) {
   const url = this.getAttribute("url")
-  if (!url) return
+  const state = this.getAttribute("state")
+  const title = this.getAttribute("title") || ""
 
-  Turbo.session.history.replace(new URL(url, document.baseURI))
+  window.history.replaceState(state, title, url)
 }
 
 export function history_back(this: StreamElement) {
