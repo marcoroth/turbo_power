@@ -65,23 +65,23 @@ TurboPower.initialize(Turbo.StreamActions, { ...AttributeActions, ...BrowserActi
 
 Every action belongs to a group, and every group is exported as a constant. See [Custom Actions](#custom-actions) for the actions in each group:
 
-| Group | Constant |
-| --- | --- |
-| [DOM Actions](#dom-actions) | `DOMActions` |
-| [Morph Actions](#morph-actions) | `MorphActions` |
-| [Attribute Actions](#attribute-actions) | `AttributeActions` |
-| [Event Actions](#event-actions) | `EventActions` |
-| [Form Actions](#form-actions) | `FormActions` |
-| [Storage Actions](#storage-actions) | `StorageActions` |
-| [Browser Actions](#browser-actions) | `BrowserActions` |
-| [Document Actions](#document-actions) | `DocumentActions` |
-| [Browser History Actions](#browser-history-actions) | `HistoryActions` |
-| [Debug Actions](#debug-actions) | `DebugActions` |
-| [Notification Actions](#notification-actions) | `NotificationActions` |
-| [Turbo Actions](#turbo-actions) | `TurboActions` |
+| Group                                                     | Constant                  |
+|-----------------------------------------------------------|---------------------------|
+| [DOM Actions](#dom-actions)                               | `DOMActions`              |
+| [Morph Actions](#morph-actions)                           | `MorphActions`            |
+| [Attribute Actions](#attribute-actions)                   | `AttributeActions`        |
+| [Event Actions](#event-actions)                           | `EventActions`            |
+| [Form Actions](#form-actions)                             | `FormActions`             |
+| [Storage Actions](#storage-actions)                       | `StorageActions`          |
+| [Browser Actions](#browser-actions)                       | `BrowserActions`          |
+| [Document Actions](#document-actions)                     | `DocumentActions`         |
+| [Browser History Actions](#browser-history-actions)       | `HistoryActions`          |
+| [Debug Actions](#debug-actions)                           | `DebugActions`            |
+| [Notification Actions](#notification-actions)             | `NotificationActions`     |
+| [Turbo Actions](#turbo-actions)                           | `TurboActions`            |
 | [Turbo Progress Bar Actions](#turbo-progress-bar-actions) | `TurboProgressBarActions` |
-| [Turbo Frame Actions](#turbo-frame-actions) | `TurboFrameActions` |
-| Deprecated Actions | `DeprecatedActions` |
+| [Turbo Frame Actions](#turbo-frame-actions)               | `TurboFrameActions`       |
+| Deprecated Actions                                        | `DeprecatedActions`       |
 
 The groups are also available on the default export, for example as `TurboPower.BrowserActions`.
 
@@ -250,7 +250,6 @@ Constant: `TurboFrameActions`
 
 * `turbo_stream.turbo_frame_reload(frame_id)`
 * `turbo_stream.turbo_frame_set_src(frame_id, src)`
-
 
 
 ## Previous Art
